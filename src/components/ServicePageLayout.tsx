@@ -16,13 +16,17 @@ const ServicePageLayout = ({ service, prevService, nextService }: ServicePageLay
     <div className="min-h-screen">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-20 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-96 h-96 rounded-full bg-secondary blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-64 h-64 rounded-full bg-secondary blur-3xl" />
-        </div>
-        <div className="container mx-auto relative z-10">
+      {/* Hero with image */}
+      <section className="relative pt-20 min-h-[60vh] flex items-end overflow-hidden">
+        <img
+          src={service.image}
+          alt={service.title}
+          className="absolute inset-0 w-full h-full object-cover"
+          width={1280}
+          height={720}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/70 to-primary/30" />
+        <div className="container mx-auto relative z-10 pb-16 pt-32">
           <Link
             to="/#services"
             className="inline-flex items-center gap-2 text-primary-foreground/70 hover:text-secondary transition-colors mb-8 text-sm"
@@ -35,20 +39,20 @@ const ServicePageLayout = ({ service, prevService, nextService }: ServicePageLay
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="w-16 h-16 rounded-2xl bg-secondary/20 flex items-center justify-center mb-6">
+            <div className="w-16 h-16 rounded-2xl bg-secondary/20 backdrop-blur-sm flex items-center justify-center mb-6">
               <service.icon size={32} className="text-secondary" />
             </div>
             <h1 className="text-4xl md:text-6xl font-heading font-bold text-primary-foreground mb-4">
               {service.title}
             </h1>
-            <p className="text-xl text-primary-foreground/70 max-w-2xl">
+            <p className="text-xl text-primary-foreground/80 max-w-2xl">
               {service.heroSubtitle}
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Description */}
+      {/* Description + Features */}
       <section className="section-padding bg-background">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
@@ -106,8 +110,24 @@ const ServicePageLayout = ({ service, prevService, nextService }: ServicePageLay
         </div>
       </section>
 
+      {/* Image showcase */}
+      <section className="bg-muted/30">
+        <div className="container mx-auto py-16">
+          <div className="rounded-2xl overflow-hidden shadow-lg">
+            <img
+              src={service.image}
+              alt={service.title}
+              className="w-full h-64 md:h-96 object-cover"
+              loading="lazy"
+              width={1280}
+              height={720}
+            />
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
-      <section className="section-padding bg-muted/50">
+      <section className="section-padding bg-background">
         <div className="container mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -132,7 +152,7 @@ const ServicePageLayout = ({ service, prevService, nextService }: ServicePageLay
       </section>
 
       {/* Nav between services */}
-      <section className="py-12 bg-background border-t border-border">
+      <section className="py-12 bg-muted/30 border-t border-border">
         <div className="container mx-auto flex justify-between items-center">
           {prevService ? (
             <Link
