@@ -1,44 +1,7 @@
 import { motion } from "framer-motion";
-import { Camera, Network, Shield, Sun, Wifi, Server } from "lucide-react";
-
-const services = [
-  {
-    icon: Server,
-    title: "Équipements Informatiques",
-    description:
-      "Vente de caméras, switch, routeurs, access points, répéteurs WiFi, antennes. Marques : Grandstream, Ubiquiti, Cisco et plus.",
-  },
-  {
-    icon: Network,
-    title: "Câblage Réseau & Énergie",
-    description:
-      "Fourreautage, câblage structuré, installation complète de vos infrastructures réseau et électriques pour une connectivité optimale.",
-  },
-  {
-    icon: Shield,
-    title: "Systèmes de Sécurité",
-    description:
-      "Installation d'alarmes incendie, contrôle d'accès biométrique, vidéosurveillance HD/IP pour protéger vos locaux.",
-  },
-  {
-    icon: Sun,
-    title: "Énergie Solaire",
-    description:
-      "Conception et installation de systèmes solaires photovoltaïques pour réduire vos coûts énergétiques durablement.",
-  },
-  {
-    icon: Wifi,
-    title: "Solutions Internet & WiFi",
-    description:
-      "Mise en place de WiFi Zone pour entreprises, hôtels, espaces publics. Couverture fiable et sécurisée.",
-  },
-  {
-    icon: Camera,
-    title: "Vidéosurveillance",
-    description:
-      "Systèmes de vidéosurveillance IP haute définition avec accès à distance, stockage cloud et analyse intelligente.",
-  },
-];
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { servicesData } from "@/data/services";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
@@ -67,31 +30,38 @@ const Services = () => {
             Des solutions <span className="text-secondary">complètes</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            De la fourniture d'équipements à l'installation complète, nous couvrons 
+            De la fourniture d'équipements à l'installation complète, nous couvrons
             tous vos besoins en technologie et énergie.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, i) => (
+          {servicesData.map((service, i) => (
             <motion.div
-              key={service.title}
-              className="group p-8 rounded-2xl bg-card border border-border hover:border-secondary/50 transition-all duration-300 hover:shadow-lg"
+              key={service.slug}
               custom={i}
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
             >
-              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-secondary/10 transition-colors">
-                <service.icon size={28} className="text-primary group-hover:text-secondary transition-colors" />
-              </div>
-              <h3 className="text-xl font-heading font-semibold text-foreground mb-3">
-                {service.title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {service.description}
-              </p>
+              <Link
+                to={`/services/${service.slug}`}
+                className="group block p-8 rounded-2xl bg-card border border-border hover:border-secondary/50 transition-all duration-300 hover:shadow-lg h-full"
+              >
+                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-secondary/10 transition-colors">
+                  <service.icon size={28} className="text-primary group-hover:text-secondary transition-colors" />
+                </div>
+                <h3 className="text-xl font-heading font-semibold text-foreground mb-3">
+                  {service.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  {service.shortDesc}
+                </p>
+                <span className="inline-flex items-center gap-1 text-secondary font-medium text-sm group-hover:gap-2 transition-all">
+                  En savoir plus <ArrowRight size={16} />
+                </span>
+              </Link>
             </motion.div>
           ))}
         </div>
