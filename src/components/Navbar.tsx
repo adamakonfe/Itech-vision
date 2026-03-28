@@ -1,0 +1,83 @@
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import logo from "@/assets/logo.jpeg";
+
+const navLinks = [
+  { label: "Accueil", href: "#accueil" },
+  { label: "Services", href: "#services" },
+  { label: "À propos", href: "#apropos" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+];
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-lg border-b border-border">
+      <div className="container mx-auto flex items-center justify-between h-16 md:h-20">
+        <a href="#accueil" className="flex items-center gap-2">
+          <img src={logo} alt="Itech Vision" className="h-10 md:h-12 w-auto rounded" />
+        </a>
+
+        {/* Desktop */}
+        <ul className="hidden md:flex items-center gap-8">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className="text-sm font-medium text-foreground/80 hover:text-secondary transition-colors"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="#contact"
+          className="hidden md:inline-flex items-center px-5 py-2.5 rounded-lg bg-secondary text-secondary-foreground font-semibold text-sm hover:opacity-90 transition-opacity"
+        >
+          Demander un devis
+        </a>
+
+        {/* Mobile toggle */}
+        <button
+          onClick={() => setOpen(!open)}
+          className="md:hidden p-2 text-foreground"
+          aria-label="Menu"
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+      {open && (
+        <div className="md:hidden bg-card border-b border-border px-4 pb-4">
+          <ul className="flex flex-col gap-3">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-2 text-foreground/80 hover:text-secondary transition-colors"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="mt-3 block text-center px-5 py-2.5 rounded-lg bg-secondary text-secondary-foreground font-semibold text-sm"
+          >
+            Demander un devis
+          </a>
+        </div>
+      )}
+    </nav>
+  );
+};
+
+export default Navbar;
