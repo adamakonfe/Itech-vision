@@ -4,11 +4,11 @@ import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.jpeg";
 
 const navLinks = [
-  { label: "Accueil", href: "/#accueil" },
-  { label: "Services", href: "/#services" },
-  { label: "À propos", href: "/#apropos" },
-  { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Accueil", href: "/", isRoute: true },
+  { label: "Services", href: "/#services", isRoute: false },
+  { label: "À propos", href: "/#apropos", isRoute: false },
+  { label: "FAQ", href: "/faq", isRoute: true },
+  { label: "Contact", href: "/contact", isRoute: true },
 ];
 
 const Navbar = () => {
@@ -16,9 +16,26 @@ const Navbar = () => {
   const location = useLocation();
   const isHome = location.pathname === "/";
 
-  const getHref = (href: string) => {
-    if (isHome) return href.replace("/", "");
-    return href;
+  const resolveHref = (link: typeof navLinks[0]) => {
+    if (link.isRoute) return link.href;
+    if (isHome) return link.href.replace("/", "");
+    return link.href;
+  };
+
+  const renderLink = (link: typeof navLinks[0], className: string, onClick?: () => void) => {
+    const href = resolveHref(link);
+    if (link.isRoute) {
+      return (
+        <Link to={href} className={className} onClick={onClick}>
+          {link.label}
+        </Link>
+      );
+    }
+    return (
+      <a href={href} className={className} onClick={onClick}>
+        {link.label}
+      </a>
+    );
   };
 
   return (
@@ -31,22 +48,17 @@ const Navbar = () => {
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a
-                href={getHref(l.href)}
-                className="text-sm font-medium text-foreground/80 hover:text-secondary transition-colors"
-              >
-                {l.label}
-              </a>
+              {renderLink(l, "text-sm font-medium text-foreground/80 hover:text-secondary transition-colors")}
             </li>
           ))}
         </ul>
 
-        <a
-          href={getHref("/#contact")}
+        <Link
+          to="/contact"
           className="hidden md:inline-flex items-center px-5 py-2.5 rounded-lg bg-secondary text-secondary-foreground font-semibold text-sm hover:opacity-90 transition-opacity"
         >
           Demander un devis
-        </a>
+        </Link>
 
         <button
           onClick={() => setOpen(!open)}
@@ -62,23 +74,17 @@ const Navbar = () => {
           <ul className="flex flex-col gap-3">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a
-                  href={getHref(l.href)}
-                  onClick={() => setOpen(false)}
-                  className="block py-2 text-foreground/80 hover:text-secondary transition-colors"
-                >
-                  {l.label}
-                </a>
+                {renderLink(l, "block py-2 text-foreground/80 hover:text-secondary transition-colors", () => setOpen(false))}
               </li>
             ))}
           </ul>
-          <a
-            href={getHref("/#contact")}
+          <Link
+            to="/contact"
             onClick={() => setOpen(false)}
             className="mt-3 block text-center px-5 py-2.5 rounded-lg bg-secondary text-secondary-foreground font-semibold text-sm"
           >
             Demander un devis
-          </a>
+          </Link>
         </div>
       )}
     </nav>
