@@ -4,11 +4,11 @@ import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.jpeg";
 
 const navLinks = [
-  { label: "Accueil", href: "/#accueil" },
-  { label: "Services", href: "/#services" },
-  { label: "À propos", href: "/#apropos" },
-  { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Accueil", href: "/", isRoute: true },
+  { label: "Services", href: "/#services", isRoute: false },
+  { label: "À propos", href: "/#apropos", isRoute: false },
+  { label: "FAQ", href: "/faq", isRoute: true },
+  { label: "Contact", href: "/contact", isRoute: true },
 ];
 
 const Navbar = () => {
