@@ -16,9 +16,10 @@ const Navbar = () => {
   const location = useLocation();
   const isHome = location.pathname === "/";
 
-  const getHref = (href: string) => {
-    if (isHome) return href.replace("/", "");
-    return href;
+  const getHref = (link: typeof navLinks[0]) => {
+    if (link.isRoute) return link.href;
+    if (isHome) return link.href.replace("/", "");
+    return link.href;
   };
 
   return (
