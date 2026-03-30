@@ -1,42 +1,18 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import logo from "@/assets/logo.jpeg";
 
 const navLinks = [
-  { label: "Accueil", href: "/", isRoute: true },
-  { label: "Services", href: "/#services", isRoute: false },
-  { label: "À propos", href: "/#apropos", isRoute: false },
-  { label: "FAQ", href: "/faq", isRoute: true },
-  { label: "Contact", href: "/contact", isRoute: true },
+  { label: "Accueil", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "À propos", href: "/apropos" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
-  const isHome = location.pathname === "/";
-
-  const resolveHref = (link: typeof navLinks[0]) => {
-    if (link.isRoute) return link.href;
-    if (isHome) return link.href.replace("/", "");
-    return link.href;
-  };
-
-  const renderLink = (link: typeof navLinks[0], className: string, onClick?: () => void) => {
-    const href = resolveHref(link);
-    if (link.isRoute) {
-      return (
-        <Link to={href} className={className} onClick={onClick}>
-          {link.label}
-        </Link>
-      );
-    }
-    return (
-      <a href={href} className={className} onClick={onClick}>
-        {link.label}
-      </a>
-    );
-  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-lg border-b border-border">
@@ -48,7 +24,12 @@ const Navbar = () => {
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((l) => (
             <li key={l.href}>
-              {renderLink(l, "text-sm font-medium text-foreground/80 hover:text-secondary transition-colors")}
+              <Link
+                to={l.href}
+                className="text-sm font-medium text-foreground/80 hover:text-secondary transition-colors"
+              >
+                {l.label}
+              </Link>
             </li>
           ))}
         </ul>
@@ -74,7 +55,13 @@ const Navbar = () => {
           <ul className="flex flex-col gap-3">
             {navLinks.map((l) => (
               <li key={l.href}>
-                {renderLink(l, "block py-2 text-foreground/80 hover:text-secondary transition-colors", () => setOpen(false))}
+                <Link
+                  to={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-2 text-foreground/80 hover:text-secondary transition-colors"
+                >
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>
