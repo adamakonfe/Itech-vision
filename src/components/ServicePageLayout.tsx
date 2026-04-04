@@ -117,7 +117,7 @@ const ServicePageLayout = ({ service, prevService, nextService }: ServicePageLay
             Nos <span className="text-secondary">réalisations</span>
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
-            {service.images.map((img, i) => (
+            {(service.images || [service.image]).map((img, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
