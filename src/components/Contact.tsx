@@ -109,7 +109,7 @@ const Contact = () => {
               <input
                 type="tel"
                 className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-secondary/50"
-                placeholder="+225 XX XX XX XX XX"
+                placeholder="76 05 60 49"
               />
             </div>
             <div className="mb-4">
