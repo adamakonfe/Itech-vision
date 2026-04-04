@@ -45,7 +45,7 @@ const Contact = () => {
               </div>
               <div>
                 <h4 className="font-heading font-semibold text-foreground mb-1">Téléphone</h4>
-                <p className="text-muted-foreground">+225 XX XX XX XX XX</p>
+                <p className="text-muted-foreground">76 05 60 49</p>
               </div>
             </div>
 
