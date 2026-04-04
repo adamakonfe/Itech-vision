@@ -45,7 +45,7 @@ const Contact = () => {
               </div>
               <div>
                 <h4 className="font-heading font-semibold text-foreground mb-1">Téléphone</h4>
-                <p className="text-muted-foreground">+225 XX XX XX XX XX</p>
+                <p className="text-muted-foreground">76 05 60 49</p>
               </div>
             </div>
 
@@ -55,7 +55,7 @@ const Contact = () => {
               </div>
               <div>
                 <h4 className="font-heading font-semibold text-foreground mb-1">Email</h4>
-                <p className="text-muted-foreground">contact@itech-vision.com</p>
+                <p className="text-muted-foreground">itechvisionbf@gmail.com</p>
               </div>
             </div>
 
@@ -65,7 +65,7 @@ const Contact = () => {
               </div>
               <div>
                 <h4 className="font-heading font-semibold text-foreground mb-1">Adresse</h4>
-                <p className="text-muted-foreground">Abidjan, Côte d'Ivoire</p>
+                <p className="text-muted-foreground">Ouagadougou, Burkina Faso</p>
               </div>
             </div>
           </motion.div>
@@ -109,7 +109,7 @@ const Contact = () => {
               <input
                 type="tel"
                 className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-secondary/50"
-                placeholder="+225 XX XX XX XX XX"
+                placeholder="76 05 60 49"
               />
             </div>
             <div className="mb-4">
