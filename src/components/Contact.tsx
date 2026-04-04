@@ -65,7 +65,7 @@ const Contact = () => {
               </div>
               <div>
                 <h4 className="font-heading font-semibold text-foreground mb-1">Adresse</h4>
-                <p className="text-muted-foreground">Abidjan, Côte d'Ivoire</p>
+                <p className="text-muted-foreground">Ouagadougou, Burkina Faso</p>
               </div>
             </div>
           </motion.div>
