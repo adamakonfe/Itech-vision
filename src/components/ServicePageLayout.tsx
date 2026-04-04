@@ -110,18 +110,32 @@ const ServicePageLayout = ({ service, prevService, nextService }: ServicePageLay
         </div>
       </section>
 
-      {/* Image showcase */}
+      {/* Image gallery */}
       <section className="bg-muted/30">
         <div className="container mx-auto py-16">
-          <div className="rounded-2xl overflow-hidden shadow-lg">
-            <img
-              src={service.image}
-              alt={service.title}
-              className="w-full h-64 md:h-96 object-cover"
-              loading="lazy"
-              width={1280}
-              height={720}
-            />
+          <h2 className="text-2xl font-heading font-bold text-foreground mb-8 text-center">
+            Nos <span className="text-secondary">réalisations</span>
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {service.images.map((img, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15 }}
+                className="rounded-2xl overflow-hidden shadow-lg"
+              >
+                <img
+                  src={img}
+                  alt={`${service.title} - image ${i + 1}`}
+                  className="w-full h-56 md:h-64 object-cover hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                  width={1280}
+                  height={720}
+                />
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
