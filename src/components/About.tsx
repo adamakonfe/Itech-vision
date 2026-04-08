@@ -16,10 +16,10 @@ const About = () => {
       <div className="container mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="text-secondary font-semibold text-sm uppercase tracking-wider">
               À propos
@@ -39,10 +39,10 @@ const About = () => {
                 <motion.li
                   key={i}
                   className="flex items-start gap-3"
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
+                  transition={{ delay: 0.1 + i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <CheckCircle2 size={20} className="text-secondary mt-0.5 shrink-0" />
                   <span className="text-foreground">{s}</span>
@@ -53,10 +53,10 @@ const About = () => {
 
           <motion.div
             className="relative"
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="grid grid-cols-2 gap-6">
               {[
@@ -65,15 +65,20 @@ const About = () => {
                 { value: "98%", label: "Clients satisfaits" },
                 { value: "24/7", label: "Support technique" },
               ].map((stat, i) => (
-                <div
+                <motion.div
                   key={i}
-                  className="p-8 rounded-2xl bg-card border border-border text-center hover:border-secondary/40 transition-colors"
+                  className="p-8 rounded-2xl bg-card border border-border text-center hover:border-secondary/40 hover:-translate-y-1 transition-all duration-300"
+                  initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ scale: 1.03 }}
                 >
                   <div className="text-4xl font-heading font-bold text-secondary mb-2">
                     {stat.value}
                   </div>
                   <div className="text-muted-foreground text-sm">{stat.label}</div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>
