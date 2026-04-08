@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowRight, Shield, Wifi, Zap } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
@@ -51,19 +52,19 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
           >
-            <a
-              href="#contact"
+            <Link
+              to="/contact"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-secondary text-secondary-foreground font-semibold text-base hover:opacity-90 transition-opacity"
             >
               Demander un devis gratuit
               <ArrowRight size={18} />
-            </a>
-            <a
-              href="#services"
+            </Link>
+            <Link
+              to="/services"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg border border-primary-foreground/30 text-primary-foreground font-semibold text-base hover:bg-primary-foreground/10 transition-colors"
             >
               Découvrir nos services
-            </a>
+            </Link>
           </motion.div>
 
           {/* Quick stats */}
