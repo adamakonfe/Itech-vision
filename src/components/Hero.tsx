@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowRight, Shield, Wifi, Zap } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
