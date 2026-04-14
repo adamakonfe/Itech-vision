@@ -41,20 +41,31 @@ const Services = () => {
             >
               <Link
                 to={`/services/${service.slug}`}
-                className="group block p-8 rounded-2xl bg-card border border-border hover:border-secondary/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 h-full"
+                className="group block rounded-2xl bg-card border border-border hover:border-secondary/50 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 h-full overflow-hidden"
               >
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-secondary/10 group-hover:scale-110 transition-all duration-300">
-                  <service.icon size={28} className="text-primary group-hover:text-secondary transition-colors duration-300" />
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+                  <div className="absolute top-4 left-4 w-10 h-10 rounded-lg bg-secondary/90 backdrop-blur-sm flex items-center justify-center">
+                    <service.icon size={20} className="text-secondary-foreground" />
+                  </div>
                 </div>
-                <h3 className="text-xl font-heading font-semibold text-foreground mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  {service.shortDesc}
-                </p>
-                <span className="inline-flex items-center gap-1 text-secondary font-medium text-sm group-hover:gap-2 transition-all duration-300">
-                  En savoir plus <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
-                </span>
+                <div className="p-6">
+                  <h3 className="text-xl font-heading font-semibold text-foreground mb-2">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed mb-4 text-sm">
+                    {service.shortDesc}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-secondary font-medium text-sm group-hover:gap-2 transition-all duration-300">
+                    En savoir plus <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
+                  </span>
+                </div>
               </Link>
             </motion.div>
           ))}
