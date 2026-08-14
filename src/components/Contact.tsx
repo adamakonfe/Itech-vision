@@ -1,36 +1,43 @@
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Phone, Send, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import { sendContactEmail } from "@/services/emailService";
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    service: "",
+    message: ""
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    setIsSubmitting(true);
+
+    try {
+      await sendContactEmail(formData);
+      setSubmitted(true);
+      setFormData({ name: "", email: "", phone: "", service: "", message: "" });
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch {
+      alert("Une erreur est survenue. Veuillez réessayer.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <section id="contact" className="section-padding bg-muted/50">
       <div className="container mx-auto">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <span className="text-secondary font-semibold text-sm uppercase tracking-wider">
-            Contact
-          </span>
-          <h2 className="text-3xl md:text-5xl font-heading font-bold text-foreground mt-3 mb-4">
-            Parlons de votre <span className="text-secondary">projet</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Obtenez un devis gratuit en moins de 24h. Notre équipe est à votre écoute.
-          </p>
-        </motion.div>
-
         <div className="grid lg:grid-cols-5 gap-10">
           {/* Contact info */}
           <motion.div
@@ -45,7 +52,15 @@ const Contact = () => {
               </div>
               <div>
                 <h4 className="font-heading font-semibold text-foreground mb-1">Téléphone</h4>
+<<<<<<< HEAD
                 <p className="text-muted-foreground">76 05 60 49</p>
+=======
+                <p className="text-muted-foreground">
+                  +226 25 65 59 73<br />
+                  +226 70 44 30 75<br />
+                  +226 57 76 86 58
+                </p>
+>>>>>>> 9fdad5d (integration de l'onglet formation)
               </div>
             </div>
 
@@ -56,6 +71,26 @@ const Contact = () => {
               <div>
                 <h4 className="font-heading font-semibold text-foreground mb-1">Email</h4>
                 <p className="text-muted-foreground">itechvisionbf@gmail.com</p>
+<<<<<<< HEAD
+=======
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-[#25D366]/10 flex items-center justify-center shrink-0">
+                <MessageCircle size={22} className="text-[#25D366]" />
+              </div>
+              <div>
+                <h4 className="font-heading font-semibold text-foreground mb-1">WhatsApp</h4>
+                <a 
+                  href="https://wa.me/22676056049" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-secondary transition-colors"
+                >
+                  +226 76 05 60 49
+                </a>
+>>>>>>> 9fdad5d (integration de l'onglet formation)
               </div>
             </div>
 
@@ -85,6 +120,9 @@ const Contact = () => {
                 </label>
                 <input
                   type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
                   required
                   className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-secondary/50"
                   placeholder="Votre nom"
@@ -96,6 +134,9 @@ const Contact = () => {
                 </label>
                 <input
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   required
                   className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-secondary/50"
                   placeholder="votre@email.com"
@@ -108,8 +149,16 @@ const Contact = () => {
               </label>
               <input
                 type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                required
                 className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-secondary/50"
+<<<<<<< HEAD
                 placeholder="76 05 60 49"
+=======
+                placeholder="+226 XX XX XX XX"
+>>>>>>> 9fdad5d (integration de l'onglet formation)
               />
             </div>
             <div className="mb-4">
@@ -117,6 +166,10 @@ const Contact = () => {
                 Service souhaité
               </label>
               <select
+                name="service"
+                value={formData.service}
+                onChange={handleChange}
+                required
                 className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-secondary/50"
               >
                 <option value="">Sélectionnez un service</option>
@@ -133,6 +186,9 @@ const Contact = () => {
                 Message
               </label>
               <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
                 rows={4}
                 required
                 className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-secondary/50 resize-none"
@@ -142,9 +198,14 @@ const Contact = () => {
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-secondary text-secondary-foreground font-semibold hover:opacity-90 transition-opacity"
+              disabled={isSubmitting}
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-secondary text-secondary-foreground font-semibold hover:opacity-90 transition-opacity disabled:opacity-70 disabled:cursor-not-allowed"
             >
-              {submitted ? "Message envoyé ✓" : (
+              {isSubmitting ? (
+                "Envoi en cours..."
+              ) : submitted ? (
+                "Message envoyé ✓"
+              ) : (
                 <>
                   Envoyer le message
                   <Send size={18} />

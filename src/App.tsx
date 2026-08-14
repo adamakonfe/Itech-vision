@@ -10,6 +10,8 @@ import AboutPage from "./pages/AboutPage.tsx";
 import ServicePage from "./pages/ServicePage.tsx";
 import FAQPage from "./pages/FAQPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
+import FormationsPage from "./pages/FormationsPage.tsx";
+import FormationPage from "./pages/FormationPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -28,6 +30,8 @@ const App = () => (
           <Route path="/apropos" element={<AboutPage />} />
           <Route path="/faq" element={<FAQPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/formations" element={<FormationsPage />} />
+          <Route path="/formations/:slug" element={<FormationPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
